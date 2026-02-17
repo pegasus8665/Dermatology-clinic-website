@@ -1,0 +1,100 @@
+.hero {
+    background: linear-gradient(to right, rgba(245, 240, 235, 0.95) 0%, rgba(245, 240, 235, 0.85) 40%, rgba(245, 240, 235, 0) 100%),
+        url('../assets/hero-bg.png') no-repeat center center/cover;
+    min-height: 90vh;
+    /* Adjust based on navbar height if needed */
+    display: flex;
+    align-items: center;
+    position: relative;
+    /* Margin top to account for sticky navbar if needed, but sticky is overlay or pushes content? Sticky stays in flow. */
+}
+
+.hero-content {
+    max-width: 600px;
+    padding: 2rem;
+}
+
+.hero-title {
+    font-size: 3.5rem;
+    line-height: 1.1;
+    margin-bottom: 1.5rem;
+    color: var(--color-primary);
+    font-weight: 700;
+}
+
+.hero-subtitle {
+    font-size: 1.25rem;
+    margin-bottom: 2.5rem;
+    color: var(--color-text-light);
+    line-height: 1.6;
+}
+
+.hero-btns {
+    display: flex;
+    gap: 1rem;
+    margin-bottom: 3rem;
+}
+
+.hero-highlights {
+    display: flex;
+    gap: 3rem;
+    padding-top: 2rem;
+    border-top: 1px solid rgba(0, 0, 0, 0.05);
+    /* Very subtle divider */
+}
+
+.highlight-item {
+    display: flex;
+    flex-direction: column;
+}
+
+.highlight-item h3 {
+    font-size: 2rem;
+    margin-bottom: 0.25rem;
+    color: var(--color-secondary);
+    font-weight: 700;
+    line-height: 1;
+}
+
+.highlight-item p {
+    font-size: 0.9rem;
+    margin: 0;
+    color: var(--color-text-light);
+    font-weight: 500;
+}
+
+/* Responsiveness */
+@media screen and (max-width: 960px) {
+    .hero {
+        /* Stack background for mobile */
+        background: linear-gradient(to bottom, rgba(255, 255, 255, 0.95) 0%, rgba(255, 255, 255, 0.95) 100%),
+            url('../assets/hero-bg.png') no-repeat center center/cover;
+        text-align: center;
+        min-height: auto;
+        padding: 4rem 0;
+    }
+
+    .hero-content {
+        margin: 0 auto;
+        max-width: 100%;
+        padding: 0 1rem;
+    }
+
+    .hero-title {
+        font-size: 2.5rem;
+    }
+
+    .hero-btns {
+        justify-content: center;
+    }
+
+    .hero-highlights {
+        justify-content: center;
+        gap: 1.5rem;
+        flex-wrap: wrap;
+    }
+
+    .highlight-item {
+        align-items: center;
+    }
+}

@@ -1,0 +1,108 @@
+.slider-container {
+    position: relative;
+    width: 100%;
+    max-width: 900px;
+    aspect-ratio: 1/1;
+    /* Start with square */
+    margin: 0 auto;
+    overflow: hidden;
+    border-radius: var(--radius-md);
+    box-shadow: var(--shadow-lg);
+    background-color: #f0f0f0;
+    cursor: ew-resize;
+    /* Suggest dragging */
+}
+
+@media (min-width: 600px) {
+    .slider-container {
+        aspect-ratio: 4/3;
+    }
+}
+
+@media (min-width: 900px) {
+    .slider-container {
+        aspect-ratio: 16/9;
+    }
+}
+
+.slider-img {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-size: cover;
+    background-position: center;
+}
+
+.img-foreground {
+    width: 50%;
+    border-right: 3px solid var(--color-white);
+    z-index: 2;
+    /* Use will-change for performance */
+    will-change: width;
+}
+
+.slider-range {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    opacity: 0;
+    cursor: ew-resize;
+    z-index: 10;
+    margin: 0;
+}
+
+.slider-handle {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    width: 0;
+    /* Handle line is border of foreground img, this is just for the circle */
+    z-index: 5;
+    pointer-events: none;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    /* No transform here because left is % and we want to center on that line. 
+       Actually, if left is 50%, the element starts at 50%. We need to translate -50% to center it. */
+    transform: translateX(-50%);
+}
+
+.handle-circle {
+    width: 48px;
+    height: 48px;
+    background: var(--color-white);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--color-primary);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+}
+
+.slider-label {
+    position: absolute;
+    bottom: 25px;
+    background: rgba(255, 255, 255, 0.9);
+    color: var(--color-primary);
+    padding: 6px 16px;
+    border-radius: 20px;
+    font-size: 0.85rem;
+    font-weight: 700;
+    z-index: 4;
+    pointer-events: none;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    box-shadow: var(--shadow-sm);
+}
+
+.label-before {
+    left: 25px;
+}
+
+.label-after {
+    right: 25px;
+}

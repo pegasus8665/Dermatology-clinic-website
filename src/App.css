@@ -1,0 +1,9 @@
+.app {
+    width: 100%;
+    overflow-x: hidden;
+    position: relative;
+    /* Ensure footer stays at bottom if content is short, though likely not needed with this content */
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+}
